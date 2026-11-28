@@ -138,6 +138,18 @@ class FlutterLocalNotificationsWindows extends WindowsNotificationsBase {
             ' format.\nYou can get one by searching GUID generators online',
       );
     }
+    // Windows rejects empty groups and groups over 64 UTF-16 code units.
+    // The group is only used by apps without package identity.
+    if (!_bindings.hasPackageIdentity() &&
+        (settings.groupName.isEmpty ||
+            settings.groupName.length > 64 ||
+            settings.groupName.contains('\u0000'))) {
+      throw ArgumentError.value(
+        settings.groupName,
+        'groupName',
+        'Must be between 1 and 64 UTF-16 code units long and contain no NUL characters',
+      );
+    }
     if (_plugin == nullptr) {
       _plugin = _bindings.createPlugin();
     }
@@ -193,12 +205,16 @@ class FlutterLocalNotificationsWindows extends WindowsNotificationsBase {
         final Pointer<Utf8> guid = settings.guid.toNativeUtf8(allocator: arena);
         final Pointer<Utf8> iconPath =
             settings.iconPath?.toNativeUtf8(allocator: arena) ?? nullptr;
+        final Pointer<Utf8> groupName = settings.groupName.toNativeUtf8(
+          allocator: arena,
+        );
         return _bindings.init(
           _plugin,
           appName,
           aumId,
           guid,
           iconPath,
+          groupName,
           callback.nativeFunction,
           onReady.nativeFunction,
         );

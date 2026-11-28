@@ -24,12 +24,14 @@ extern "C" FFI_PLUGIN_EXPORT void setInitFailures(int count) { initFailures = co
 extern "C" FFI_PLUGIN_EXPORT int64_t stubScheduledTime() { return scheduledTime.load(); }
 extern "C" FFI_PLUGIN_EXPORT uintptr_t stubCallbackAddress() { return callbackAddress.load(); }
 
+bool hasPackageIdentity() { return true; }
+
 NativePlugin* createPlugin() {
   ++createCount;
   return new NativePlugin();
 }
 bool init(
-  NativePlugin* plugin, char*, char*, char*, char*, NativeNotificationCallback callback,
+  NativePlugin* plugin, char*, char*, char*, char*, char*, NativeNotificationCallback callback,
   NativeInitCallback onReady
 ) {
   plugin->callback = callback;
