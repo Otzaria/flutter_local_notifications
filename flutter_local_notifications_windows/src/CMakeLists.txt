@@ -7,8 +7,10 @@ project(flutter_local_notifications_windows_library VERSION 1.0.0 LANGUAGES CXX)
 
 add_library(flutter_local_notifications_windows SHARED
   "ffi_api.cpp"
+  "ffi_memory.cpp"
   "plugin.cpp"
   "utils.cpp"
+  "worker.cpp"
 )
 
 target_compile_features(flutter_local_notifications_windows PRIVATE cxx_std_20)
